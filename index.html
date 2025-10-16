@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nitrox — Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="index.html">Nitrox</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="#howto" class="nav-link">How to use</a>
+          <a href="about.html" class="nav-link">About us</a>
+        </nav>
+      </div>
+    </header>
+
+  <main id="main" style="max-width:900px;margin:24px auto;padding:20px;">
+      <!-- Top how-to carousel -->
+      <section class="howto-carousel" aria-label="How to use carousel">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide"><img alt="step 1" data-placeholder="1" /></div>
+          <div class="carousel-slide"><img alt="step 2" data-placeholder="2" /></div>
+          <div class="carousel-slide"><img alt="step 3" data-placeholder="3" /></div>
+          <div class="carousel-slide"><img alt="step 4" data-placeholder="4" /></div>
+          <div class="carousel-slide"><img alt="step 5" data-placeholder="5" /></div>
+        </div>
+        <div class="carousel-dots" id="carouselDots" aria-hidden="false"></div>
+      </section>
+
+      <section id="howto" class="hero">
+        <div class="hero-inner colorful">
+          <h1>Nitrox</h1>
+          <p>Identify e-waste from images or text and get recycling guidance. Click Open Chat to start.</p>
+          <p>
+            <a id="openInfoBtn" href="#" class="btn secondary">Info</a>
+            <a href="chat.html" id="openChatBtn" class="btn primary">Open Chat</a>
+          </p>
+        </div>
+      </section>
+  <!-- buttons are shown inside the hero already -->
+      <!-- Info modal -->
+      <div id="infoModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="margin:0">About Nitrox</h3>
+            <button id="closeInfo" style="background:none;border:0;font-size:18px;cursor:pointer">✖</button>
+          </div>
+          <p>Nitrox is a client-side demo that uses TensorFlow.js MobileNet to identify likely e-waste items from images and text, maps model labels to recycle categories, and shows guidance and nearby recycling centres (via OpenStreetMap Overpass).</p>
+          <ul>
+            <li>Works completely in the browser — no server required.</li>
+            <li>Use Settings in the chat to manage label mappings and export/import corrections.</li>
+            <li>Images are stored in localStorage for persistent chat history (you can clear history in Settings).</li>
+          </ul>
+          <p style="margin-top:12px;"><button id="gotItBtn" style="padding:8px 12px;border-radius:8px;border:0;background:#0b84ff;color:#fff">Got it</button></p>
+        </div>
+      </div>
+      <script>
+        const infoModal = document.getElementById('infoModal');
+        const openInfoBtn = document.getElementById('openInfoBtn');
+        const closeInfo = document.getElementById('closeInfo');
+        const gotIt = document.getElementById('gotItBtn');
+        openInfoBtn.addEventListener('click', (e)=>{ e.preventDefault(); infoModal.setAttribute('aria-hidden','false'); });
+        closeInfo.addEventListener('click', ()=> infoModal.setAttribute('aria-hidden','true'));
+        gotIt.addEventListener('click', ()=> infoModal.setAttribute('aria-hidden','true'));
+      </script>
+      <hr />
+      <!-- retained section for additional how-to content (placeholders moved to carousel) -->
+  </main>
+  <script src="js/home.js"></script>
+  <script src="js/header.js"></script>
+  </body>
+</html>
